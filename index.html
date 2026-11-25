@@ -63,6 +63,9 @@ main { padding: 14px 10px; overflow-x: auto; }
 .task-item.has-priority-medium .task-text { font-weight: 700; color: #78350f; }
 .task-item.has-priority-low { background: #f0fdf4; border-color: #86efac; border-left: 3px solid #16a34a; }
 .task-item.has-priority-low .task-text { font-weight: 700; color: #14532d; }
+.task-item.tag-star { background: #f0fdf4; border-left: 3px solid #16a34a; }
+.task-item.tag-star .task-text { color: #15803d; font-weight: 600; }
+.task-item.tag-star.done .task-text { color: var(--muted); font-weight: 400; }
 .task-item.has-priority-pink { background: #fdf2f8; border-color: #f9a8d4; border-left: 3px solid #ec4899; }
 .task-item.has-priority-pink .task-text { font-weight: 700; color: #831843; }
 /* Ukazatel pozice při přetahování */
@@ -129,6 +132,7 @@ main { padding: 14px 10px; overflow-x: auto; }
 .task-item.tag-kaja .task-text { color: #9a5d2a; }
 .backlog-task.tag-iso { background: #f1f5f9; border-color: #94a3b8; border-left: 3px solid #475569; font-weight: 700; color: #1e293b; }
 .backlog-task.tag-kaja { background: #fffcf8; border-color: #fed7aa; border-left: 3px solid #fdba74; color: #9a5d2a; }
+.backlog-task.tag-star { background: #f0fdf4; border-left: 3px solid #16a34a; color: #15803d; font-weight: 600; }
 .backlog-task.rolled-over { border-left: 3px solid #f97316; background: #fff7ed; }
 .backlog-task.rolled-over .backlog-task-text { color: #9a3412; }
 .backlog-task.done .backlog-check { background: var(--done-color); border-color: var(--done-color); color: white; }
@@ -787,6 +791,7 @@ function checkAutoRollover() {
 
 // ── RENDER ─────────────────────────────────────────────────
 function personClass(text) {
+  if (/^\*/.test(text && text.trim())) return ' tag-star';
   if (/radek|radka|radkem/i.test(text)) return ' person-radek';
   if (/\biso\b/i.test(text)) return ' tag-iso';
   if (/kája|kaja|karolína|karolina/i.test(text)) return ' tag-kaja';
