@@ -63,9 +63,12 @@ main { padding: 14px 10px; overflow-x: auto; }
 .task-item.has-priority-medium .task-text { font-weight: 700; color: #78350f; }
 .task-item.has-priority-low { background: #f0fdf4; border-color: #86efac; border-left: 3px solid #16a34a; }
 .task-item.has-priority-low .task-text { font-weight: 700; color: #14532d; }
-.task-item.tag-star { background: #eff6ff; border-left: 3px solid #3b82f6; }
-.task-item.tag-star .task-text { color: #1d4ed8; font-weight: 600; }
+.task-item.tag-star { background: #f0fdf4; border-left: 3px solid #16a34a; }
+.task-item.tag-star .task-text { color: #15803d; font-weight: 600; }
 .task-item.tag-star.done .task-text { color: var(--muted); font-weight: 400; }
+.task-item.has-priority-kluci { background: #eff6ff; border-left: 3px solid #3b82f6; }
+.task-item.has-priority-kluci .task-text { color: #1d4ed8; font-weight: 600; }
+.task-item.has-priority-kluci.done .task-text { color: var(--muted); font-weight: 400; }
 .task-item.has-priority-pink { background: #fdf2f8; border-color: #f9a8d4; border-left: 3px solid #ec4899; }
 .task-item.has-priority-pink .task-text { font-weight: 700; color: #831843; }
 /* Ukazatel pozice při přetahování */
@@ -132,7 +135,8 @@ main { padding: 14px 10px; overflow-x: auto; }
 .task-item.tag-kaja .task-text { color: #9a5d2a; }
 .backlog-task.tag-iso { background: #f1f5f9; border-color: #94a3b8; border-left: 3px solid #475569; font-weight: 700; color: #1e293b; }
 .backlog-task.tag-kaja { background: #fffcf8; border-color: #fed7aa; border-left: 3px solid #fdba74; color: #9a5d2a; }
-.backlog-task.tag-star { background: #eff6ff; border-left: 3px solid #3b82f6; color: #1d4ed8; font-weight: 600; }
+.backlog-task.tag-star { background: #f0fdf4; border-left: 3px solid #16a34a; color: #15803d; font-weight: 600; }
+.backlog-task.priority-kluci { background: #eff6ff; border-left: 3px solid #3b82f6; color: #1d4ed8; font-weight: 600; }
 .backlog-task.rolled-over { border-left: 3px solid #f97316; background: #fff7ed; }
 .backlog-task.rolled-over .backlog-task-text { color: #9a3412; }
 .backlog-task.done .backlog-check { background: var(--done-color); border-color: var(--done-color); color: white; }
@@ -238,6 +242,7 @@ footer { text-align: center; padding: 12px; font-size: 10px; color: var(--muted)
         <option value="medium">⭐ Žlutá</option>
         <option value="low">💚 Zelená</option>
         <option value="pink">🩷 Růžová</option>
+        <option value="kluci">🔵 Kluci</option>
       </select>
       <button class="backlog-add-btn" onclick="addBacklogTask()">+ Přidat</button>
     </div>
@@ -256,6 +261,7 @@ footer { text-align: center; padding: 12px; font-size: 10px; color: var(--muted)
         <option value="medium">⭐ Žlutá</option>
         <option value="low">💚 Zelená</option>
         <option value="pink">🩷 Růžová</option>
+        <option value="kluci">🔵 Kluci</option>
       </select>
       <button class="backlog-add-btn" onclick="addVyberkaTask()">+ Přidat</button>
     </div>
@@ -842,6 +848,7 @@ function render() {
               <option value="medium">⭐ Žlutá</option>
               <option value="low">💚 Zelená</option>
               <option value="pink">🩷 Růžová</option>
+        <option value="kluci">🔵 Kluci</option>
             </select>
           </div>
           <div class="add-task-controls">
