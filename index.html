@@ -61,14 +61,11 @@ main { padding: 14px 10px; overflow-x: auto; }
 .task-item.has-priority-high .task-text { font-weight: 700; color: #7f1d1d; }
 .task-item.has-priority-medium { background: #fffbeb; border-color: #fcd34d; border-left: 3px solid #d97706; }
 .task-item.has-priority-medium .task-text { font-weight: 700; color: #78350f; }
-.task-item.has-priority-low { background: #f0fdf4; border-color: #86efac; border-left: 3px solid #16a34a; }
-.task-item.has-priority-low .task-text { font-weight: 700; color: #14532d; }
+.task-item.has-priority-low { background: #eff6ff; border-left: 3px solid #3b82f6; }
+.task-item.has-priority-low .task-text { font-weight: 700; color: #1d4ed8; }
 .task-item.tag-star { background: #f0fdf4; border-left: 3px solid #16a34a; }
 .task-item.tag-star .task-text { color: #15803d; font-weight: 600; }
 .task-item.tag-star.done .task-text { color: var(--muted); font-weight: 400; }
-.task-item.has-priority-kluci { background: #eff6ff; border-left: 3px solid #3b82f6; }
-.task-item.has-priority-kluci .task-text { color: #1d4ed8; font-weight: 600; }
-.task-item.has-priority-kluci.done .task-text { color: var(--muted); font-weight: 400; }
 .task-item.has-priority-pink { background: #fdf2f8; border-color: #f9a8d4; border-left: 3px solid #ec4899; }
 .task-item.has-priority-pink .task-text { font-weight: 700; color: #831843; }
 /* Ukazatel pozice při přetahování */
@@ -128,7 +125,7 @@ main { padding: 14px 10px; overflow-x: auto; }
 .backlog-task.done .backlog-task-text { text-decoration: line-through; color: var(--muted); font-weight: 400 !important; }
 .backlog-task.priority-high { background: #fff5f5; border-color: #fca5a5; border-left: 3px solid #dc2626; font-weight: 700; }
 .backlog-task.priority-medium { background: #fffbeb; border-color: #fcd34d; border-left: 3px solid #d97706; font-weight: 700; }
-.backlog-task.priority-low { background: #f0fdf4; border-color: #86efac; border-left: 3px solid #16a34a; font-weight: 700; }
+.backlog-task.priority-low { background: #eff6ff; border-color: #93c5fd; border-left: 3px solid #3b82f6; font-weight: 700; color: #1d4ed8; }
 .backlog-task.priority-pink { background: #fdf2f8; border-color: #f9a8d4; border-left: 3px solid #ec4899; font-weight: 700; }
 .backlog-task.person-radek { background: #f5f3ff; border-color: #a78bfa; border-left: 3px solid #7c3aed; font-weight: 700; color: #4c1d95; }
 .task-item.tag-kaja { background: #fffcf8; border-color: #fed7aa; border-left: 3px solid #fdba74; }
@@ -240,9 +237,8 @@ footer { text-align: center; padding: 12px; font-size: 10px; color: var(--muted)
         <option value="">— prior.</option>
         <option value="high">🔴 Červená</option>
         <option value="medium">⭐ Žlutá</option>
-        <option value="low">💚 Zelená</option>
-        <option value="pink">🩷 Růžová</option>
-        <option value="kluci">🔵 Kluci</option>
+        <option value="low">💙 Kluci</option>
+        <option value="pink">🩷 Izzy</option>
       </select>
       <button class="backlog-add-btn" onclick="addBacklogTask()">+ Přidat</button>
     </div>
@@ -259,9 +255,8 @@ footer { text-align: center; padding: 12px; font-size: 10px; color: var(--muted)
         <option value="">— prior.</option>
         <option value="high">🔴 Červená</option>
         <option value="medium">⭐ Žlutá</option>
-        <option value="low">💚 Zelená</option>
-        <option value="pink">🩷 Růžová</option>
-        <option value="kluci">🔵 Kluci</option>
+        <option value="low">💙 Kluci</option>
+        <option value="pink">🩷 Izzy</option>
       </select>
       <button class="backlog-add-btn" onclick="addVyberkaTask()">+ Přidat</button>
     </div>
@@ -846,9 +841,8 @@ function render() {
               <option value="">— priorita</option>
               <option value="high">🔴 Červená</option>
               <option value="medium">⭐ Žlutá</option>
-              <option value="low">💚 Zelená</option>
-              <option value="pink">🩷 Růžová</option>
-        <option value="kluci">🔵 Kluci</option>
+              <option value="low">💙 Kluci</option>
+              <option value="pink">🩷 Izzy</option>
             </select>
           </div>
           <div class="add-task-controls">
@@ -1408,7 +1402,7 @@ const TL_COLOR = '#881337';
 const TL_COLORS = [
   { color: '#dc2626', name: 'Červená' },
   { color: '#fcd34d', name: 'Žlutá' },
-  { color: '#16a34a', name: 'Zelená' },
+  { color: '#3b82f6', name: 'Kluci' },
   { color: '#db2777', name: 'Růžová' },
   { color: '#64748b', name: 'Světle šedá' },
 ];
