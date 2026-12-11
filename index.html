@@ -859,6 +859,7 @@ function render() {
   renderVyberka();
   renderNakup();
   renderRadek();
+  setTimeout(attachTouchDrag, 0);
 }
 
 function renderTask(t,key) {
@@ -1574,6 +1575,82 @@ setInterval(() => {
   localStorage.setItem(STORAGE_KEY + '-auto-' + (Math.floor(Date.now()/300000)%3), snap);
 }, 5 * 60 * 1000);
 
+
+// ── TOUCH DRAG (mobile) ────────────────────────────────────
+function isTouchDevice() { return 'ontouchstart' in window; }
+
+function showMoveModal(srcKey, taskId) {
+  if (document.getElementById('moveModal')) return;
+  const modal = document.createElement('div');
+  modal.id = 'moveModal';
+  modal.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:9999;display:flex;align-items:flex-end;justify-content:center';
+  const dates = getWeekDates(currentWeekOffset);
+  const dayNames = ['Po','Út','St','Čt','Pá','So','Ne'];
+  const btns = dates.map((d,i) => {
+    const dk = dateKey(d);
+    const isActive = dk === srcKey ? ' style="font-weight:700;border-color:#6366f1;color:#6366f1"' : '';
+    return `<button onclick="touchMoveTask('${srcKey}','${taskId}','${dk}')"
+      style="flex:1;padding:10px 4px;border:1px solid #e5e7eb;border-radius:8px;background:#fff;font-size:13px;cursor:pointer"${isActive}>
+      ${dayNames[i]}<br><span style="font-size:10px;color:#9ca3af">${d.getDate()}.${d.getMonth()+1}.</span>
+    </button>`;
+  }).join('');
+  modal.innerHTML = `<div style="background:#fff;border-radius:16px 16px 0 0;padding:16px;width:100%;max-width:480px;box-shadow:0 -4px 24px rgba(0,0,0,0.15)">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <span style="font-size:14px;font-weight:600">Přesunout úkol do dne</span>
+      <button onclick="document.getElementById('moveModal').remove()" style="background:none;border:none;font-size:20px;cursor:pointer;color:#9ca3af">✕</button>
+    </div>
+    <div style="display:flex;gap:6px">${btns}</div>
+    <div style="margin-top:10px;display:flex;gap:8px">
+      <button onclick="touchMoveTask('${srcKey}','${taskId}','__backlog__')"
+        style="flex:1;padding:9px;border:1px solid #e5e7eb;border-radius:8px;background:#fff;font-size:13px;cursor:pointer">📥 Inbox</button>
+      <button onclick="touchMoveTask('${srcKey}','${taskId}','__vyberka__')"
+        style="flex:1;padding:9px;border:1px solid #e5e7eb;border-radius:8px;background:#fff;font-size:13px;cursor:pointer">🗂️ Výběrka</button>
+    </div>
+  </div>`;
+  modal.addEventListener('click', e => { if (e.target === modal) modal.remove(); });
+  document.body.appendChild(modal);
+}
+
+function touchMoveTask(srcKey, taskId, destKey) {
+  document.getElementById('moveModal')?.remove();
+  const task = popTask({ type: 'day', key: srcKey, id: taskId });
+  if (!task) return;
+  if (destKey === '__backlog__') {
+    task.done = false;
+    if (!appData.backlog) appData.backlog = [];
+    appData.backlog.unshift(task);
+  } else if (destKey === '__vyberka__') {
+    task.done = false;
+    if (!appData.vyberka) appData.vyberka = [];
+    appData.vyberka.unshift(task);
+  } else {
+    task.done = false;
+    if (!appData.days[destKey]) appData.days[destKey] = [];
+    appData.days[destKey].push(task);
+  }
+  saveToStorage(); render();
+}
+
+function attachTouchDrag() {
+  if (!isTouchDevice()) return;
+  document.querySelectorAll('[id^="ti-"]').forEach(el => {
+    let timer = null;
+    el.addEventListener('touchstart', e => {
+      timer = setTimeout(() => {
+        if (navigator.vibrate) navigator.vibrate(40);
+        const id = el.id.replace('ti-', '');
+        // Najít key (datum) pro tento task
+        let foundKey = null;
+        for (const [k, tasks] of Object.entries(appData.days || {})) {
+          if (tasks.find(t => t.id === id)) { foundKey = k; break; }
+        }
+        if (foundKey) showMoveModal(foundKey, id);
+      }, 500);
+    }, { passive: true });
+    el.addEventListener('touchmove', () => { clearTimeout(timer); timer = null; }, { passive: true });
+    el.addEventListener('touchend', () => { clearTimeout(timer); timer = null; }, { passive: true });
+  });
+}
 
 // ── INIT ───────────────────────────────────────────────────
 loadFromStorage();
